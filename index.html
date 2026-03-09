@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADHAM STORE</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- القائمة العلوية -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-shopping-cart"></i>
+                <span>ADHAM</span>
+            </div>
+            
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="ابحث عن 300 منتج...">
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+            </div>
+
+            <div class="header-actions">
+                <div class="user-menu">
+                    <i class="fas fa-user"></i>
+                    <span>حسابي</span>
+                </div>
+                <div class="cart-icon" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cartCount">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <ul>
+            <li><a href="#" class="active">الرئيسية</a></li>
+            <li><a href="#">الأقسام</a></li>
+            <li><a href="#">العروض</a></li>
+            <li><a href="#">المنتجات</a></li>
+            <li><a href="#">تواصل معنا</a></li>
+        </ul>
+    </nav>
+
+    <!-- القسم الرئيسي -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>أهلاً بك في ADHAM ستور</h1>
+            <p>تسوق من بين 300 منتج متنوع بأفضل الأسعار</p>
+            <button class="cta-button">تسوق الآن</button>
+        </div>
+    </section>
+
+    <!-- فلاتر المنتجات -->
+    <section class="filters-section">
+        <div class="filters-container">
+            <div class="filter-group">
+                <label>التصنيف</label>
+                <select id="categoryFilter">
+                    <option value="all">الكل</option>
+                    <option value="electronics">إلكترونيات</option>
+                    <option value="clothing">ملابس</option>
+                    <option value="home">منزل</option>
+                    <option value="books">كتب</option>
+                    <option value="sports">رياضة</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>السعر</label>
+                <select id="priceFilter">
+                    <option value="all">أي سعر</option>
+                    <option value="low">أقل من 100 ر.س</option>
+                    <option value="medium">100 - 500 ر.س</option>
+                    <option value="high">أكثر من 500 ر.س</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>الترتيب</label>
+                <select id="sortFilter">
+                    <option value="default">الأحدث</option>
+                    <option value="price-asc">السعر: من الأقل للأعلى</option>
+                    <option value="price-desc">السعر: من الأعلى للأقل</option>
+                    <option value="name">الاسم: أ-ي</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- شبكة المنتجات -->
+    <section class="products-section">
+        <div class="products-header">
+            <h2>المنتجات (<span id="productCount">0</span>)</h2>
+            <div class="view-toggle">
+                <button class="active" id="gridView"><i class="fas fa-th-large"></i></button>
+                <button id="listView"><i class="fas fa-list"></i></button>
+            </div>
+        </div>
+        <div class="products-grid" id="productsGrid">
+            <!-- سيتم إضافة المنتجات هنا بواسطة JavaScript -->
+        </div>
+    </section>
+
+    <!-- سلة المشتريات الجانبية -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>سلة المشتريات</h3>
+            <button class="close-cart" id="closeCart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- المنتجات المضافة ستظهر هنا -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>المجموع:</span>
+                <span id="cartTotal">0 ر.س</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">إتمام الشراء</button>
+        </div>
+    </div>
+
+    <!-- نافذة منبثقة للتأكيد -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h3 id="modalTitle">تمت الإضافة</h3>
+            <p id="modalMessage">تمت إضافة المنتج إلى السلة بنجاح</p>
+            <button class="modal-btn" id="modalBtn">متابعة التسوق</button>
+        </div>
+    </div>
+
+    <!-- التذييل -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>عن المتجر</h4>
+                <p>أكبر متجر إلكتروني في المنطقة مع 300+ منتج متنوع</p>
+            </div>
+            <div class="footer-section">
+                <h4>روابط سريعة</h4>
+                <ul>
+                    <li><a href="#">سياسة الخصوصية</a></li>
+                    <li><a href="#">شروط الاستخدام</a></li>
+                    <li><a href="#">الأسئلة الشائعة</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>تواصل معنا</h4>
+                <ul>
+                    <li><i class="fas fa-phone"></i> 0500000000</li>
+                    <li><i class="fas fa-envelope"></i> info@amazon.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> الرياض، السعودية</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>جميع الحقوق محفوظة &copy; 2024 - متجر أمازون</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
